@@ -8,6 +8,14 @@ NexWake is an open-source, end-to-end hardware-assisted remote desktop platform.
 - **Zero Inbound Port Forwarding**: Desktop PC, ESP32, and Laptop all establish outbound TLS connections to a cloud MQTT broker (HiveMQ Cloud Free or self-hosted Mosquitto).
 - **Hardened Cryptographic Security**: Passwords and 256-bit pairing keys are derived via RFC 5869 HKDF and stored in native OS Keyring / Credential Manager—never sent over the network in plain text.
 
+## Screenshots
+
+| NexWake Host (PC) | Laptop Dashboard |
+|---|---|
+| ![Host](docs/assets/screenshot-host.png) | ![Dashboard](docs/assets/screenshot-dashboard.png) |
+
+![Demo](docs/assets/demo.gif)
+
 ---
 
 ## Architecture
