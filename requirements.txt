@@ -1,0 +1,29 @@
+# Remote PC Core Dependencies
+# Python 3.13 Compatible Wheels
+
+# UI Framework & Qt Bindings
+PySide6==6.12.0
+PySide6_Addons==6.12.0
+PySide6_Essentials==6.12.0
+
+# MQTT Client & Protocols
+paho-mqtt==2.2.0
+
+# System Telemetry & Process Inspection
+psutil==7.2.2
+
+# Hardware, Serial & Flashing Tools
+pyserial==3.5
+esptool==5.6.0
+
+# Secure OS Credential Store (Laptop)
+keyring==25.7.0
+
+# Server Automation (SSH Setup Wizard)
+paramiko==5.1.0
+
+# Automated Testing
+pytest==9.2.0
+
+# Milestone M7: Packager (uncomment at M7)
+# pyinstaller==6.12.0

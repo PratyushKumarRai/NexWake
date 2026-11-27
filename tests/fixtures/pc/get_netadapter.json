@@ -1,0 +1,23 @@
+﻿[
+    {
+        "Name":  "Ethernet",
+        "InterfaceDescription":  "Realtek PCIe FE Family Controller",
+        "Status":  "Up",
+        "MacAddress":  "AA-BB-CC-DD-EE-FF",
+        "LinkSpeed":  "100 Mbps"
+    },
+    {
+        "Name":  "Wi-Fi",
+        "InterfaceDescription":  "Intel(R) Dual Band Wireless-AC 7260",
+        "Status":  "Disconnected",
+        "MacAddress":  "90-2E-1C-54-E7-9B",
+        "LinkSpeed":  "0 bps"
+    },
+    {
+        "Name":  "Bluetooth Network Connection",
+        "InterfaceDescription":  "Bluetooth Device (Personal Area Network)",
+        "Status":  "Disconnected",
+        "MacAddress":  "E8-48-B8-C8-20-00",
+        "LinkSpeed":  "3 Mbps"
+    }
+]

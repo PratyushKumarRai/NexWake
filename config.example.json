@@ -1,0 +1,20 @@
+{
+  "device_id": "remote-pc-demo",
+  "mqtt": {
+    "host": "broker.example.com",
+    "port": 8883,
+    "username": "pcagent",
+    "password": "CHANGE_ME_IN_CONFIG_JSON",
+    "tls_mode": "system",
+    "ca_certs": null,
+    "cert_fingerprint": null,
+    "keepalive": 60
+  },
+  "pc": {
+    "mac_address": "00:11:22:33:44:55",
+    "rustdesk_id": ""
+  },
+  "dashboard": {
+    "wake_timeout_seconds": 60
+  }
+}

@@ -1,0 +1,318 @@
+﻿[
+    {
+        "DisplayName":  "Flow Control",
+        "DisplayValue":  "Rx \u0026 Tx Enabled",
+        "RegistryKeyword":  "*FlowControl",
+        "RegistryValue":  [
+                              "3"
+                          ]
+    },
+    {
+        "DisplayName":  "Interrupt Moderation",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*InterruptModeration",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "IPv4 Checksum Offload",
+        "DisplayValue":  "Rx \u0026 Tx Enabled",
+        "RegistryKeyword":  "*IPChecksumOffloadIPv4",
+        "RegistryValue":  [
+                              "3"
+                          ]
+    },
+    {
+        "DisplayName":  "Large Send Offload v2 (IPv4)",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*LsoV2IPv4",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Large Send Offload v2 (IPv6)",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*LsoV2IPv6",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "ARP Offload",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*PMARPOffload",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "NS Offload",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*PMNSOffload",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Priority \u0026 VLAN",
+        "DisplayValue":  "Priority \u0026 VLAN Enabled",
+        "RegistryKeyword":  "*PriorityVLANTag",
+        "RegistryValue":  [
+                              "3"
+                          ]
+    },
+    {
+        "DisplayName":  "Receive Buffers",
+        "DisplayValue":  "512",
+        "RegistryKeyword":  "*ReceiveBuffers",
+        "RegistryValue":  [
+                              "512"
+                          ]
+    },
+    {
+        "DisplayName":  "Speed \u0026 Duplex",
+        "DisplayValue":  "Auto Negotiation",
+        "RegistryKeyword":  "*SpeedDuplex",
+        "RegistryValue":  [
+                              "0"
+                          ]
+    },
+    {
+        "DisplayName":  "TCP Checksum Offload (IPv4)",
+        "DisplayValue":  "Rx \u0026 Tx Enabled",
+        "RegistryKeyword":  "*TCPChecksumOffloadIPv4",
+        "RegistryValue":  [
+                              "3"
+                          ]
+    },
+    {
+        "DisplayName":  "TCP Checksum Offload (IPv6)",
+        "DisplayValue":  "Rx \u0026 Tx Enabled",
+        "RegistryKeyword":  "*TCPChecksumOffloadIPv6",
+        "RegistryValue":  [
+                              "3"
+                          ]
+    },
+    {
+        "DisplayName":  "Transmit Buffers",
+        "DisplayValue":  "128",
+        "RegistryKeyword":  "*TransmitBuffers",
+        "RegistryValue":  [
+                              "128"
+                          ]
+    },
+    {
+        "DisplayName":  "UDP Checksum Offload (IPv4)",
+        "DisplayValue":  "Rx \u0026 Tx Enabled",
+        "RegistryKeyword":  "*UDPChecksumOffloadIPv4",
+        "RegistryValue":  [
+                              "3"
+                          ]
+    },
+    {
+        "DisplayName":  "UDP Checksum Offload (IPv6)",
+        "DisplayValue":  "Rx \u0026 Tx Enabled",
+        "RegistryKeyword":  "*UDPChecksumOffloadIPv6",
+        "RegistryValue":  [
+                              "3"
+                          ]
+    },
+    {
+        "DisplayName":  "Wake on Magic Packet",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*WakeOnMagicPacket",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Wake on pattern match",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*WakeOnPattern",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Network Address",
+        "DisplayValue":  null,
+        "RegistryKeyword":  "NetworkAddress",
+        "RegistryValue":  null
+    },
+    {
+        "DisplayName":  "WOL \u0026 Shutdown Link Speed",
+        "DisplayValue":  "Not Speed Down",
+        "RegistryKeyword":  "WolShutdownLinkSpeed",
+        "RegistryValue":  [
+                              "2"
+                          ]
+    },
+    {
+        "DisplayName":  "Sleep on WoWLAN Disconnect",
+        "DisplayValue":  "Disabled",
+        "RegistryKeyword":  "*DeviceSleepOnDisconnect",
+        "RegistryValue":  [
+                              "0"
+                          ]
+    },
+    {
+        "DisplayName":  "Packet Coalescing",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*PacketCoalescing",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "ARP offload for WoWLAN",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*PMARPOffload",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "NS offload for WoWLAN",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*PMNSOffload",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "GTK rekeying for WoWLAN",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*PMWiFiRekeyOffload",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Wake on Magic Packet",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*WakeOnMagicPacket",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Wake on Pattern Match",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "*WakeOnPattern",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Bluetooth(R) AMP",
+        "DisplayValue":  "Enabled",
+        "RegistryKeyword":  "BT3HSMode",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Channel Width for 2.4GHz",
+        "DisplayValue":  "Auto",
+        "RegistryKeyword":  "ChannelWidth24",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Channel Width for 5GHz",
+        "DisplayValue":  "Auto",
+        "RegistryKeyword":  "ChannelWidth52",
+        "RegistryValue":  [
+                              "1"
+                          ]
+    },
+    {
+        "DisplayName":  "Mixed Mode Protection",
+        "DisplayValue":  "RTS/CTS Enabled",
+        "RegistryKeyword":  "CtsToItself",
+        "RegistryValue":  [
+                              "0"
+                          ]
+    },
+    {
+        "DisplayName":  "Fat Channel Intolerant",
+        "DisplayValue":  "Disabled",
+        "RegistryKeyword":  "FatChannelIntolerant",
+        "RegistryValue":  [
+                              "0"
+                          ]
+    },
+    {
+        "DisplayName":  "Ad Hoc QoS Mode",
+        "DisplayValue":  "WMM Disabled",
+        "RegistryKeyword":  "IbssQosEnabled",
+        "RegistryValue":  [
+                              "0"
+                          ]
+    },
+    {
+        "DisplayName":  "Transmit Power",
+        "DisplayValue":  "5. Highest",
+        "RegistryKeyword":  "IbssTxPower",
+        "RegistryValue":  [
+                              "100"
+                          ]
+    },
+    {
+        "DisplayName":  "802.11n/ac Wireless Mode",
+        "DisplayValue":  "802.11ac",
+        "RegistryKeyword":  "IEEE11nMode",
+        "RegistryValue":  [
+                              "2"
+                          ]
+    },
+    {
+        "DisplayName":  "Ad Hoc Channel 802.11b/g",
+        "DisplayValue":  null,
+        "RegistryKeyword":  "RecommendedChannel24",
+        "RegistryValue":  null
+    },
+    {
+        "DisplayName":  "Roaming Aggressiveness",
+        "DisplayValue":  "3. Medium",
+        "RegistryKeyword":  "RoamAggressiveness",
+        "RegistryValue":  [
+                              "2"
+                          ]
+    },
+    {
+        "DisplayName":  "Preferred Band",
+        "DisplayValue":  "1. No Preference",
+        "RegistryKeyword":  "RoamingPreferredBandType",
+        "RegistryValue":  [
+                              "0"
+                          ]
+    },
+    {
+        "DisplayName":  "Throughput Booster",
+        "DisplayValue":  "Disabled",
+        "RegistryKeyword":  "ThroughputBoosterEnabled",
+        "RegistryValue":  [
+                              "0"
+                          ]
+    },
+    {
+        "DisplayName":  "U-APSD support",
+        "DisplayValue":  "Disabled",
+        "RegistryKeyword":  "uAPSDSupport",
+        "RegistryValue":  [
+                              "0"
+                          ]
+    },
+    {
+        "DisplayName":  "802.11a/b/g Wireless Mode",
+        "DisplayValue":  "6. Dual Band 802.11a/b/g",
+        "RegistryKeyword":  "WirelessMode",
+        "RegistryValue":  [
+                              "34"
+                          ]
+    }
+]
