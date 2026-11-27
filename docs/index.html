@@ -1,0 +1,1272 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NexWake</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+
+<style>
+/*
+  Layout: single-column narrative scroll with a full-bleed dark hero,
+  then alternating content sections on a light ground.
+  One bold element: the animated terminal in the hero.
+*/
+
+/* ── Token system ── */
+:root {
+  --bg:        #F5F6F8;
+  --bg-card:   #FFFFFF;
+  --fg:        #1A1C22;
+  --fg-muted:  #5A5F6E;
+  --fg-xmuted: #9298A8;
+  --accent:    #2255EE;
+  --accent-hi: #3D6EFF;
+  --border:    #E2E4EA;
+  --hero-bg:   #0D0F14;
+  --hero-fg:   #E8EAF0;
+  --hero-muted:#6B7080;
+  --term-green:#4ADE80;
+  --term-dim:  #3A6645;
+
+  --ff-mono: 'IBM Plex Mono', 'Menlo', monospace;
+  --ff-sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0D0F14;
+    --bg-card:   #161820;
+    --fg:        #E8EAF0;
+    --fg-muted:  #9298A8;
+    --fg-xmuted: #5A5F6E;
+    --accent:    #3D6EFF;
+    --accent-hi: #6B8FFF;
+    --border:    #22252E;
+    --hero-bg:   #090B0F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #0D0F14;
+  --bg-card:   #161820;
+  --fg:        #E8EAF0;
+  --fg-muted:  #9298A8;
+  --fg-xmuted: #5A5F6E;
+  --accent:    #3D6EFF;
+  --accent-hi: #6B8FFF;
+  --border:    #22252E;
+  --hero-bg:   #090B0F;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+
+html { scroll-behavior: smooth }
+
+body {
+  font-family: var(--ff-sans);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  background: rgba(13,15,20,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 101;
+  background: rgba(13,15,20,0.85);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ff-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: #E8EAF0;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav-logo svg {
+  width: 28px; height: 28px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: rgba(232,234,240,0.6);
+  text-decoration: none;
+  transition: color 0.15s;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: #E8EAF0 }
+
+.nav-cta {
+  font-family: var(--ff-mono);
+  font-size: 12px !important;
+  color: var(--term-green) !important;
+  border: 1px solid rgba(74,222,128,0.3);
+  padding: 6px 14px;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s !important;
+}
+.nav-cta:hover {
+  background: rgba(74,222,128,0.1) !important;
+  color: var(--term-green) !important;
+}
+
+@media (max-width: 600px) {
+  .nav-links { gap: 16px }
+  .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none }
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--hero-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 80px);
+  padding-bottom: 80px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid texture */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(34,85,238,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,85,238,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 800px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.hero-text {}
+
+.hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--term-green);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-eyebrow::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--term-green);
+}
+
+h1 {
+  font-family: var(--ff-sans);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--hero-fg);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin-bottom: 24px;
+}
+
+h1 strong {
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--hero-muted);
+  line-height: 1.65;
+  max-width: 400px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 12px 22px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.15s;
+  cursor: pointer;
+  border: none;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.btn-primary:hover { background: var(--accent-hi) }
+
+.btn-ghost {
+  background: transparent;
+  color: rgba(232,234,240,0.7);
+  border: 1px solid rgba(232,234,240,0.15);
+}
+.btn-ghost:hover {
+  background: rgba(232,234,240,0.05);
+  color: var(--hero-fg);
+}
+
+/* ── TERMINAL ── */
+.terminal {
+  background: #0A0C10;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.dot { width: 10px; height: 10px; border-radius: 50% }
+.dot-r { background: #FF5F57 }
+.dot-y { background: #FFBD2E }
+.dot-g { background: #28C840 }
+
+.terminal-title {
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.05em;
+}
+
+.terminal-body {
+  padding: 20px;
+  min-height: 260px;
+  line-height: 1.8;
+}
+
+.t-line {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeline 0.3s ease forwards;
+}
+.t-prompt { color: var(--term-dim); user-select: none }
+.t-cmd { color: #C5C9D6 }
+.t-out { color: #6B7080; padding-left: 0 }
+.t-out.ok { color: var(--term-green) }
+.t-out.info { color: #60A5FA }
+.t-cursor {
+  display: inline-block;
+  width: 8px; height: 14px;
+  background: var(--term-green);
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes fadeline {
+  from { opacity: 0; transform: translateY(2px) }
+  to   { opacity: 1; transform: none }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1 }
+  50%       { opacity: 0 }
+}
+
+/* ── SECTION SHARED ── */
+section {
+  padding-block: 96px;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+
+.section-label {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--fg);
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+
+.section-lead {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--fg-muted);
+  max-width: 540px;
+  line-height: 1.65;
+  margin-bottom: 56px;
+}
+
+/* ── HOW IT WORKS ── */
+.how-bg {
+  background: var(--hero-bg);
+}
+
+.how-bg h2,
+.how-bg .section-label { color: var(--hero-fg) }
+.how-bg .section-lead { color: var(--hero-muted) }
+
+.arch-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  row-gap: 24px;
+}
+
+.arch-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 100px;
+}
+
+.arch-icon {
+  width: 56px; height: 56px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hero-fg);
+}
+
+.arch-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--hero-muted);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.arch-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  color: rgba(255,255,255,0.15);
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.arch-line {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  color: rgba(255,255,255,0.1);
+}
+
+.arrow-label {
+  color: var(--hero-muted);
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 56px;
+}
+
+.step {
+  background: var(--hero-bg);
+  padding: 32px 28px;
+  position: relative;
+}
+
+.step-num {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.15);
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+
+.step-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--hero-fg);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: var(--hero-muted);
+  line-height: 1.6;
+}
+
+/* ── FEATURES ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.feature {
+  background: var(--bg-card);
+  padding: 32px;
+}
+
+.feature-icon {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  background: rgba(34,85,238,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+.feature-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+  margin-bottom: 8px;
+}
+
+.feature-desc {
+  font-size: 13px;
+  color: var(--fg-muted);
+  line-height: 1.65;
+}
+
+/* ── COMPONENTS ── */
+.components-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .components-layout { grid-template-columns: 1fr }
+}
+
+.component-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.component-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.component-icon {
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  background: rgba(34,85,238,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.component-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.component-sub {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--fg-xmuted);
+  margin-top: 2px;
+}
+
+.component-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.spec-key { color: var(--fg-muted) }
+.spec-val {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  color: var(--fg);
+  text-align: right;
+}
+
+/* ── BROKER OPTIONS ── */
+.broker-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 600px) {
+  .broker-grid { grid-template-columns: 1fr }
+}
+
+.broker-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px;
+}
+
+.broker-badge {
+  display: inline-block;
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+.badge-free { background: rgba(74,222,128,0.1); color: var(--term-green) }
+.badge-self { background: rgba(34,85,238,0.1); color: var(--accent) }
+
+.broker-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+  margin-bottom: 8px;
+}
+
+.broker-desc {
+  font-size: 13px;
+  color: var(--fg-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.broker-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.broker-list li {
+  font-size: 13px;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.broker-list li::before {
+  content: "✓";
+  color: var(--term-green);
+  font-size: 12px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* ── PRIVACY STRIP ── */
+.privacy-strip {
+  background: rgba(34,85,238,0.05);
+  border-top: 1px solid rgba(34,85,238,0.1);
+  border-bottom: 1px solid rgba(34,85,238,0.1);
+  padding-block: 56px;
+}
+
+.privacy-row {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.privacy-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.privacy-icon {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  background: rgba(34,85,238,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.privacy-text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+.privacy-text p {
+  font-size: 13px;
+  color: var(--fg-muted);
+  line-height: 1.55;
+}
+
+/* ── CTA ── */
+.cta-section {
+  background: var(--hero-bg);
+  text-align: center;
+  padding-block: 100px;
+}
+
+.cta-section h2 { color: var(--hero-fg) }
+
+.cta-section .section-lead {
+  color: var(--hero-muted);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-note {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  margin-top: 20px;
+  letter-spacing: 0.05em;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--hero-bg);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-block: 32px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+  text-decoration: none;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: rgba(255,255,255,0.25);
+  text-decoration: none;
+  font-family: var(--ff-mono);
+  letter-spacing: 0.03em;
+  transition: color 0.15s;
+}
+.footer-links a:hover { color: rgba(255,255,255,0.5) }
+
+.mit {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.15);
+  letter-spacing: 0.05em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-line { animation: none; opacity: 1 }
+  .t-cursor { animation: none }
+}
+</style>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="13" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <path d="M15.5 6L9 15h6l-2.5 7L19 13h-6l2.5-7z" fill="#4ADE80" stroke="none"/>
+    </svg>
+    NexWake
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#setup">Setup</a></li>
+    <li><a href="https://github.com/PratyushKumarRai/nexwake" class="nav-cta">GitHub →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">open source · self-hosted</div>
+      <h1>Wake your PC from <strong>anywhere</strong> in the world</h1>
+      <p class="hero-sub">
+        NexWake sends a Wake-on-LAN signal to your home PC over the internet — no cloud middleman, no subscriptions, no ports exposed. Just your hardware, your server.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/PratyushKumarRai/nexwake" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View on GitHub
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
+      </div>
+    </div>
+
+    <!-- TERMINAL -->
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-y"></span>
+        <span class="dot dot-g"></span>
+        <span class="terminal-title">NexWake · laptop</span>
+      </div>
+      <div class="terminal-body" id="term-body">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg" id="how-it-works">
+  <div class="section-inner">
+    <div class="section-label">Architecture</div>
+    <h2>How NexWake works</h2>
+    <p class="section-lead">
+      A small ESP32 microcontroller on your home network listens for MQTT commands over TLS. When you tap Wake, a magic packet brings your PC to life.
+    </p>
+
+    <!-- Architecture diagram as SVG -->
+    <svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:0 auto 56px;overflow:visible" aria-label="Architecture: Laptop → VPS MQTT Broker → ESP32 → PC via Wake-on-LAN">
+      <!-- Nodes -->
+      <!-- Laptop -->
+      <g transform="translate(40,52)">
+        <rect width="80" height="56" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <text x="40" y="27" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="22" fill="rgba(232,234,240,0.8)">💻</text>
+        <text x="40" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1" fill="rgba(107,112,128,1)">LAPTOP</text>
+      </g>
+
+      <!-- Arrow 1 -->
+      <g transform="translate(130,72)">
+        <line x1="0" y1="8" x2="96" y2="8" stroke="rgba(34,85,238,0.5)" stroke-width="1" stroke-dasharray="4 3"/>
+        <polygon points="96,4 104,8 96,12" fill="rgba(34,85,238,0.5)"/>
+        <text x="48" y="26" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(107,112,128,0.8)" letter-spacing="0.5">MQTT/TLS</text>
+      </g>
+
+      <!-- VPS -->
+      <g transform="translate(240,42)">
+        <rect width="96" height="76" rx="8" fill="rgba(34,85,238,0.08)" stroke="rgba(34,85,238,0.3)" stroke-width="1"/>
+        <text x="48" y="34" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="22" fill="rgba(232,234,240,0.8)">🖥</text>
+        <text x="48" y="52" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(107,112,128,1)" letter-spacing="0.5">VPS BROKER</text>
+        <text x="48" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(74,222,128,0.6)" letter-spacing="0.5">Mosquitto</text>
+      </g>
+
+      <!-- Arrow 2 -->
+      <g transform="translate(346,72)">
+        <line x1="0" y1="8" x2="96" y2="8" stroke="rgba(34,85,238,0.5)" stroke-width="1" stroke-dasharray="4 3"/>
+        <polygon points="96,4 104,8 96,12" fill="rgba(34,85,238,0.5)"/>
+        <text x="48" y="26" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(107,112,128,0.8)" letter-spacing="0.5">MQTT/TLS</text>
+      </g>
+
+      <!-- ESP32 -->
+      <g transform="translate(456,48)">
+        <rect width="80" height="64" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <text x="40" y="32" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="22" fill="rgba(232,234,240,0.8)">📡</text>
+        <text x="40" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(107,112,128,1)" letter-spacing="0.5">ESP32</text>
+        <text x="40" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(74,222,128,0.6)" letter-spacing="0.5">home wifi</text>
+      </g>
+
+      <!-- Arrow 3 -->
+      <g transform="translate(546,72)">
+        <line x1="0" y1="8" x2="96" y2="8" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+        <polygon points="96,4 104,8 96,12" fill="rgba(74,222,128,0.5)"/>
+        <text x="48" y="26" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(74,222,128,0.6)" letter-spacing="0.5">Wake-on-LAN</text>
+      </g>
+
+      <!-- PC -->
+      <g transform="translate(656,48)">
+        <rect width="80" height="64" rx="8" fill="rgba(74,222,128,0.06)" stroke="rgba(74,222,128,0.2)" stroke-width="1"/>
+        <text x="40" y="32" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="22" fill="rgba(232,234,240,0.8)">🖥</text>
+        <text x="40" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(74,222,128,0.8)" letter-spacing="0.5">YOUR PC</text>
+        <text x="40" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(74,222,128,0.6)" letter-spacing="0.5">wakes up</text>
+      </g>
+    </svg>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Tap Wake on your laptop</div>
+        <div class="step-desc">NexWake publishes a command to your MQTT broker over encrypted TLS.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">ESP32 receives the signal</div>
+        <div class="step-desc">The ESP32 on your home network is always connected and listening — even when your PC is off.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Magic packet sent</div>
+        <div class="step-desc">ESP32 broadcasts a Wake-on-LAN magic packet directly to your PC's network card.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Connect via RustDesk</div>
+        <div class="step-desc">Once online, remote desktop through your self-hosted RustDesk relay — no account needed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-label">Features</div>
+    <h2>Everything you need, nothing you don't</h2>
+    <p class="section-lead">Built by a home-labber, for home-labbers. No cloud lock-in, no subscriptions, no telemetry.</p>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feature-title">Zero secrets in transit</div>
+        <div class="feature-desc">Passwords and pairing keys never travel over MQTT. All sensitive values stay on your devices, derived locally via HKDF.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        </div>
+        <div class="feature-title">Auto idle shutdown</div>
+        <div class="feature-desc">Two-tier system: 30-minute warning with a "Keep On" button, then a 6-hour hard shutdown. No forgotten all-nighters.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="feature-title">Self-hosted remote desktop</div>
+        <div class="feature-desc">Pairs with RustDesk through your own relay — hbbs and hbbr on your VPS. No third-party server ever sees your screen.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+        <div class="feature-title">ESP32 never goes offline</div>
+        <div class="feature-desc">Infinite WiFi/MQTT retry with stepped backoff and a hardware watchdog timer. Outages self-heal automatically.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+        </div>
+        <div class="feature-title">First-run setup wizard</div>
+        <div class="feature-desc">Step-by-step wizard walks you through broker choice, VPS setup, ESP32 flashing, and laptop pairing — all from the app.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="feature-title">Multi-laptop support</div>
+        <div class="feature-desc">Pair as many laptops as you need. Each gets an 8-character pairing code with a 10-minute expiry, AES-256-GCM encrypted.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section id="setup" style="background:var(--bg);padding-top:0">
+  <div class="section-inner">
+    <div class="section-label">Components</div>
+    <h2>What you need</h2>
+    <p class="section-lead">Off-the-shelf hardware and free-tier services. Total cost to get started: under ₹400.</p>
+
+    <div class="components-layout">
+      <div>
+        <div class="component-card">
+          <div class="component-header">
+            <div class="component-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="14" x2="22" y2="14"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="14" x2="4" y2="14"/></svg>
+            </div>
+            <div>
+              <div class="component-name">ESP32 Development Board</div>
+              <div class="component-sub">hardware · always-on relay</div>
+            </div>
+          </div>
+          <div class="component-body">
+            <div class="spec-row"><span class="spec-key">Model</span><span class="spec-val">ESP32-WROOM-32 or any variant</span></div>
+            <div class="spec-row"><span class="spec-key">Cost</span><span class="spec-val">≈ ₹200–400</span></div>
+            <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">USB 5V, ~80mA average</span></div>
+            <div class="spec-row"><span class="spec-key">Flashing</span><span class="spec-val">NexWake Host app (one click)</span></div>
+            <div class="spec-row"><span class="spec-key">Protocol</span><span class="spec-val">MQTT over TLS · port 8883</span></div>
+          </div>
+        </div>
+
+        <div class="component-card" style="margin-top:16px">
+          <div class="component-header">
+            <div class="component-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div>
+              <div class="component-name">Windows PC</div>
+              <div class="component-sub">NexWake Host · target machine</div>
+            </div>
+          </div>
+          <div class="component-body">
+            <div class="spec-row"><span class="spec-key">Requirement</span><span class="spec-val">Wake-on-LAN enabled in BIOS</span></div>
+            <div class="spec-row"><span class="spec-key">Agent</span><span class="spec-val">Runs as SYSTEM scheduled task</span></div>
+            <div class="spec-row"><span class="spec-key">Runtime</span><span class="spec-val">Self-contained Python in ProgramData</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="component-card">
+          <div class="component-header">
+            <div class="component-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <div>
+              <div class="component-name">VPS (Linux)</div>
+              <div class="component-sub">MQTT broker + RustDesk relay</div>
+            </div>
+          </div>
+          <div class="component-body">
+            <div class="spec-row"><span class="spec-key">Tested on</span><span class="spec-val">Hetzner CX21 · €3.79/mo</span></div>
+            <div class="spec-row"><span class="spec-key">MQTT</span><span class="spec-val">Mosquitto · port 8883 TLS</span></div>
+            <div class="spec-row"><span class="spec-key">Remote</span><span class="spec-val">RustDesk hbbs/hbbr relay</span></div>
+            <div class="spec-row"><span class="spec-key">Setup</span><span class="spec-val">Automated via NexWake Host SSH</span></div>
+          </div>
+        </div>
+
+        <div class="component-card" style="margin-top:16px">
+          <div class="component-header">
+            <div class="component-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-7a2 2 0 00-2 2v10a2 2 0 002 2h7a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M7 7H4a2 2 0 00-2 2v9a2 2 0 002 2h3"/><path d="M7 2v5"/><path d="M17 2v5"/></svg>
+            </div>
+            <div>
+              <div class="component-name">Laptop (any OS)</div>
+              <div class="component-sub">NexWake dashboard</div>
+            </div>
+          </div>
+          <div class="component-body">
+            <div class="spec-row"><span class="spec-key">UI</span><span class="spec-val">PySide6 desktop app</span></div>
+            <div class="spec-row"><span class="spec-key">Pairing</span><span class="spec-val">8-char code · 10-min expiry</span></div>
+            <div class="spec-row"><span class="spec-key">Remote</span><span class="spec-val">Launches RustDesk automatically</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BROKER OPTIONS -->
+<section style="padding-top:0">
+  <div class="section-inner">
+    <div class="section-label">Broker</div>
+    <h2>Two ways to get started</h2>
+    <p class="section-lead">No VPS? Use HiveMQ Cloud's free tier. Have a server? Let NexWake set it up for you automatically.</p>
+
+    <div class="broker-grid">
+      <div class="broker-card">
+        <div class="broker-badge badge-free">FREE · NO SERVER NEEDED</div>
+        <div class="broker-title">HiveMQ Cloud</div>
+        <div class="broker-desc">HiveMQ offers a free MQTT broker in the cloud. NexWake connects to it out of the box — no VPS, no cert, no config.</div>
+        <ul class="broker-list">
+          <li>Free tier: up to 100 connections</li>
+          <li>TLS by default, system CA</li>
+          <li>Ready in 2 minutes</li>
+          <li>Good starting point</li>
+        </ul>
+      </div>
+      <div class="broker-card">
+        <div class="broker-badge badge-self">SELF-HOSTED · FULL CONTROL</div>
+        <div class="broker-title">Your own VPS</div>
+        <div class="broker-desc">NexWake SSH-es into your server, runs the setup script, and pulls the cert — all from the app. No manual terminal work.</div>
+        <ul class="broker-list">
+          <li>Mosquitto on port 8883 (TLS)</li>
+          <li>Private CA, per-role credentials</li>
+          <li>RustDesk relay on same server</li>
+          <li>Your data never leaves your infra</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY STRIP -->
+<div class="privacy-strip">
+  <div class="section-inner">
+    <div class="privacy-row">
+      <div class="privacy-item">
+        <div class="privacy-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="privacy-text">
+          <strong>Passwords never transit MQTT</strong>
+          <p>RustDesk passwords and pairing keys are derived locally. The broker never sees them.</p>
+        </div>
+      </div>
+      <div class="privacy-item">
+        <div class="privacy-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <div class="privacy-text">
+          <strong>AES-256-GCM pairing</strong>
+          <p>Pairing files are encrypted with PBKDF2 and expire after 10 minutes.</p>
+        </div>
+      </div>
+      <div class="privacy-item">
+        <div class="privacy-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div class="privacy-text">
+          <strong>No telemetry, ever</strong>
+          <p>Zero analytics, no analytics endpoints, no call-home. Your usage is yours alone.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner">
+    <div class="section-label" style="color:rgba(74,222,128,0.7)">Open source · MIT license</div>
+    <h2>Own your remote setup</h2>
+    <p class="section-lead">No subscriptions. No cloud middleman. Just your hardware and your server — forever.</p>
+    <div class="cta-actions">
+      <a href="https://github.com/PratyushKumarRai/nexwake" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Get the code
+      </a>
+      <a href="https://github.com/PratyushKumarRai/nexwake/blob/main/README.md" class="btn btn-ghost" style="color:rgba(232,234,240,0.5);border-color:rgba(232,234,240,0.1)">Read the docs</a>
+    </div>
+    <div class="cta-note">MIT LICENSE · ESP32 + Windows + Linux · Self-hosted</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(255,255,255,0.2)" stroke-width="1"/><path d="M11 4L6.5 11H10l-1.5 5L14.5 9H11l1-5z" fill="rgba(74,222,128,0.6)"/></svg>
+      NexWake
+    </a>
+    <ul class="footer-links">
+      <li><a href="https://github.com/PratyushKumarRai/nexwake">GitHub</a></li>
+      <li><a href="https://github.com/PratyushKumarRai/nexwake/blob/main/README.md">Docs</a></li>
+      <li><a href="https://github.com/PratyushKumarRai/nexwake/blob/main/LICENSE">MIT License</a></li>
+      <li><a href="https://github.com/PratyushKumarRai/nexwake/blob/main/CONTRIBUTING.md">Contributing</a></li>
+    </ul>
+    <div class="mit">MIT © 2026 NexWake Contributors</div>
+  </div>
+</footer>
+
+<!-- TERMINAL ANIMATION -->
+<script>
+(function() {
+  var lines = [
+    { type: 'cmd',  text: 'nexwake status' },
+    { type: 'out',  text: '  ESP32    online  (home wifi)', cls: 'ok' },
+    { type: 'out',  text: '  PC       offline (sleeping)' },
+    { type: 'out',  text: '  Broker   connected · 8883/TLS' },
+    { type: 'blank' },
+    { type: 'cmd',  text: 'nexwake wake' },
+    { type: 'out',  text: '  → magic packet sent via ESP32', cls: 'info' },
+    { type: 'out',  text: '  ⏳ waiting for PC heartbeat…' },
+    { type: 'out',  text: '  ✓ PC online  (12.4 s)', cls: 'ok' },
+    { type: 'blank' },
+    { type: 'cmd',  text: 'nexwake connect' },
+    { type: 'out',  text: '  → launching RustDesk…', cls: 'info' },
+  ];
+
+  var delays = [];
+  var t = 600;
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i];
+    if (l.type === 'blank') { t += 180; continue; }
+    if (l.type === 'cmd') t += 320;
+    else t += 220;
+    delays.push({ line: l, at: t });
+    t += 60;
+  }
+
+  var body = document.getElementById('term-body');
+
+  delays.forEach(function(d) {
+    setTimeout(function() {
+      var row = document.createElement('div');
+      row.className = 't-line';
+      row.style.animationDelay = '0s';
+
+      if (d.line.type === 'cmd') {
+        var p = document.createElement('span');
+        p.className = 't-prompt';
+        p.textContent = '$ ';
+        var c = document.createElement('span');
+        c.className = 't-cmd';
+        c.textContent = d.line.text;
+        row.appendChild(p);
+        row.appendChild(c);
+      } else {
+        var o = document.createElement('span');
+        o.className = 't-out' + (d.line.cls ? ' ' + d.line.cls : '');
+        o.textContent = d.line.text;
+        row.appendChild(o);
+      }
+
+      body.appendChild(row);
+    }, d.at);
+  });
+
+  // Cursor
+  setTimeout(function() {
+    var row = document.createElement('div');
+    row.className = 't-line';
+    var p = document.createElement('span');
+    p.className = 't-prompt';
+    p.textContent = '$ ';
+    var cur = document.createElement('span');
+    cur.className = 't-cursor';
+    row.appendChild(p);
+    row.appendChild(cur);
+    body.appendChild(row);
+  }, t + 400);
+})();
+</script>
+
+</body></html>
