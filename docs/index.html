@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>NexWake</title>
+<link rel="icon" type="image/svg+xml" href="assets/nexwake.svg">
+<link rel="alternate icon" href="assets/favicon.ico">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 
@@ -816,9 +818,16 @@ footer {
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">
-    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="14" cy="14" r="13" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-      <path d="M15.5 6L9 15h6l-2.5 7L19 13h-6l2.5-7z" fill="#4ADE80" stroke="none"/>
+    <svg viewBox="0 0 512 512" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="nav-nexwake-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3B82F6"/>
+          <stop offset="100%" stop-color="#1D4ED8"/>
+        </linearGradient>
+      </defs>
+      <circle cx="256" cy="256" r="240" fill="url(#nav-nexwake-grad)"/>
+      <circle cx="256" cy="256" r="232" fill="none" stroke="#60A5FA" stroke-width="6" stroke-opacity="0.6"/>
+      <path d="M280 48 L140 272 L248 272 L220 464 L376 232 L268 232 Z" fill="#FFFFFF"/>
     </svg>
     NexWake
   </a>
@@ -1208,7 +1217,17 @@ footer {
 <footer>
   <div class="footer-inner">
     <a href="#" class="footer-logo">
-      <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(255,255,255,0.2)" stroke-width="1"/><path d="M11 4L6.5 11H10l-1.5 5L14.5 9H11l1-5z" fill="rgba(74,222,128,0.6)"/></svg>
+      <svg viewBox="0 0 512 512" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="footer-nexwake-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3B82F6"/>
+            <stop offset="100%" stop-color="#1D4ED8"/>
+          </linearGradient>
+        </defs>
+        <circle cx="256" cy="256" r="240" fill="url(#footer-nexwake-grad)"/>
+        <circle cx="256" cy="256" r="232" fill="none" stroke="#60A5FA" stroke-width="6" stroke-opacity="0.6"/>
+        <path d="M280 48 L140 272 L248 272 L220 464 L376 232 L268 232 Z" fill="#FFFFFF"/>
+      </svg>
       NexWake
     </a>
     <ul class="footer-links">
