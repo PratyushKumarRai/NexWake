@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/nexwake_256.png" width="96" height="96" alt="NexWake logo">
+</p>
+
 # NexWake
 
 > **Wake, connect, and control your PC from anywhere.**
